@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Nothing may load and nothing can be sent: the page has only its own style and script. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>A Popmesa race for you</title>
+<style>body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;color:#1d1d1f}h1{font-size:28px}h2{font-size:19px;margin-top:28px}
+.button{display:block;box-sizing:border-box;width:100%;max-width:360px;margin:14px 0;padding:14px 20px;border:0;border-radius:14px;font:600 17px/1.4 -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:#2f7a1c;color:#fff}
+.second{background:#e8e8ed;color:#1d1d1f}
+[hidden]{display:none}</style>
+</head><body>
+<h1>A friend sent you a race</h1>
+<p>Play the same Popmesa board with the same pieces for two minutes, next to a replay of your friend's run. The highest score wins.</p>
+<p id="broken" hidden>This link is not complete. Ask your friend to send it again, and open the whole link.</p>
+<button id="open" class="button" type="button" hidden>Race in Popmesa</button>
+<noscript><p>Turn on JavaScript to open the race from this page.</p></noscript>
+<h2>No Popmesa yet?</h2>
+<p>Get it for iPhone and iPad, then come back to this page and tap Race in Popmesa.</p>
+<a class="button second" href="https://apps.apple.com/app/id6835210639">Popmesa on the App Store</a>
+<h2>Privacy</h2>
+<p>Your friend's run is inside the link itself, after the # sign. Browsers do not send that part to a server, and this page does not send it anywhere either.</p>
+<script>
+(function () {
+  "use strict";
+  var button = document.getElementById("open"), broken = document.getElementById("broken");
+  // Anyone can write what follows the #. Only the letters a run is made of are let through, and only into the
+  // popmesa: address. It is never put on the page. The game checks everything again.
+  function run() {
+    var text = location.hash.slice(1);
+    return /^[A-Za-z0-9_-]{12,8192}$/.test(text) ? text : null;
+  }
+  function show() {
+    var ok = run() !== null;
+    button.hidden = !ok;
+    broken.hidden = ok;
+  }
+  button.addEventListener("click", function () {
+    var text = run();
+    if (text !== null) location.href = "popmesa://race#" + text;
+  });
+  addEventListener("hashchange", show);
+  show();
+})();
+</script>
+</body></html>
